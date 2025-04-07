@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live User Count</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      text-align: center;
+      margin-top: 100px;
+    }
+    h1 {
+      font-size: 3rem;
+      color: #333;
+    }
+  </style>
+  <script src="https://cdn.socket.io/4.3.2/socket.io.min.js"></script>
+</head>
+<body>
+  <h1>Connected users: <span id="count">0</span></h1>
+  <script>
+    const socket = io();
+    socket.on('user_count', data => {
+      document.getElementById('count').textContent = data.count;
+    });
+  </script>
+</body>
+</html>
